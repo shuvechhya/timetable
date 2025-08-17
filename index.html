@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Timetable</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>📅 My Semester Timetable</h1>
+  <p style="text-align:center; font-weight:bold; font-size:13px;">Classes begin: August 2025</p>
+
+  <table>
+    <tr>
+      <th>Day</th>
+      <th>Time</th>
+      <th>Course</th>
+      <th>Code</th>
+      <th>Credits</th>
+    </tr>
+    <tr>
+      <td>Tuesday</td>
+      <td>09:30 - 11:30</td>
+      <td>Data Modeling and Management</td>
+      <td>AT82.02</td>
+      <td>3 (3-0)</td>
+    </tr>
+    <tr>
+      <td>Wednesday</td>
+      <td>13:00 - 16:00</td>
+      <td>Computer Networks</td>
+      <td>AT70.05</td>
+      <td>3 (3-0)</td>
+    </tr>
+    <tr>
+      <td rowspan="3">Thursday</td>
+      <td>09:00 - 12:00</td>
+      <td>Wireless Technologies for IoT</td>
+      <td>AT83.02</td>
+      <td>3 (2-3)</td>
+    </tr>
+    <tr>
+      <td>13:00 - 16:00</td>
+      <td class="lab">Wireless Technologies for IoT (Lab)</td>
+      <td>AT83.02</td>
+      <td>3 (2-3)</td>
+    </tr>
+    <tr>
+      <td>17:30 - 20:00</td>
+      <td class="lab">Data Modeling and Management (Lab)</td>
+      <td>AT82.02</td>
+      <td>3 (3-0)</td>
+    </tr>
+    <tr>
+      <td rowspan="2">Friday</td>
+      <td>09:00 - 12:00</td>
+      <td>Selected Topic: Industrial IoT</td>
+      <td>AT83.9002</td>
+      <td>3 (1-6)</td>
+    </tr>
+    <tr>
+      <td>13:00 - 16:00</td>
+      <td class="lab">Selected Topic: Industrial IoT (Lab)</td>
+      <td>AT83.9002</td>
+      <td>3 (1-6)</td>
+    </tr>
+
+    <!-- Saturday -->
+    <tr>
+      <td>Saturday</td>
+      <td colspan="4">
+        <div class="plan-card">
+        
+          <input id="satInput" placeholder="Add a Saturday plan" />
+          <button class="btn" id="satAddBtn">Add</button>
+          <ul id="satList"></ul>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Sunday -->
+    <tr>
+      <td>Sunday</td>
+      <td colspan="4">
+        <div class="plan-card">
+         
+          <input id="sunInput" placeholder="Add a Sunday plan" />
+          <button class="btn" id="sunAddBtn">Add</button>
+          <ul id="sunList"></ul>
+        </div>
+      </td>
+    </tr>
+
+    <tr>
+      <td>Monday</td>
+      <td colspan="4">
+        <div class="plan-card">
+          <input id="monInput" placeholder="Add a Monday plan" />
+          <button class="btn" id="monAddBtn">Add</button>
+          <ul id="monList"></ul>
+        </div>
+      </td>
+  </table>
+
+  <footer>
+    © 2025 Shuvechhya Bajracharya | My Timetable
+  </footer>
+
+<script src="timetable.js"></script>
+</body>
+</html>

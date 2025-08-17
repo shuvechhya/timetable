@@ -1,0 +1,130 @@
+/* Body */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  margin: 0;
+  padding: 10px;
+  font-size: 13px;
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+  font-size: 22px;
+  color: #004080;
+}
+
+/* Subtext */
+p {
+  text-align: center;
+  font-weight: 500;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+th {
+  background: #0073e6;
+  color: #fff;
+}
+
+/* Zebra striping */
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* Lab courses */
+.lab {
+  background: #e0f7fa;
+  font-weight: bold;
+  color: #00796b;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.7em;
+  color: #777;
+}
+
+/* Plan card */
+.plan-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-top: 5px;
+}
+
+.plan-card h2 {
+  margin: 0 0 5px 0;
+  font-size: 14px;
+  color: #0073e6;
+}
+
+/* Plan list */
+.plan-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 5px;
+}
+
+.plan-card li {
+  padding: 4px 6px;
+  background: #f1f5f9;
+  margin: 3px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 4px;
+}
+
+/* Input */
+.plan-card input {
+  width: 65%;
+  padding: 4px 5px;
+  margin-right: 3px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 12px;
+}
+
+.plan-card input:focus {
+  outline: none;
+  border-color: #0073e6;
+}
+
+/* Buttons */
+.btn {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  background: #0073e6;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-delete {
+  background: #e74c3c;
+  font-size: 12px;
+  padding: 3px 6px;
+}
