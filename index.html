@@ -2,111 +2,224 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>My Timetable</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/png" href="https://img.icons8.com/?size=100&id=2tbFOcbLq4d0&format=png&color=000000" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💖 Love Calendar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <h1>📅 My Semester Timetable</h1>
-  <p style="text-align:center; font-weight:bold; font-size:13px;">Classes begin: August 2025</p>
 
-  <table>
-    <tr>
-      <th>Day</th>
-      <th>Time</th>
-      <th>Course</th>
-      <th>Code</th>
-      <th>Credits</th>
-    </tr>
-    <tr>
-      <td>Tuesday</td>
-      <td>09:30 - 11:30</td>
-      <td>Data Modeling and Management</td>
-      <td>AT82.02</td>
-      <td>3 (3-0)</td>
-    </tr>
-    <tr>
-      <td>Wednesday</td>
-      <td>13:00 - 16:00</td>
-      <td>Computer Networks</td>
-      <td>AT70.05</td>
-      <td>3 (3-0)</td>
-    </tr>
-    <tr>
-      <td rowspan="3">Thursday</td>
-      <td>09:00 - 12:00</td>
-      <td>Wireless Technologies for IoT</td>
-      <td>AT83.02</td>
-      <td>3 (2-3)</td>
-    </tr>
-    <tr>
-      <td>13:00 - 16:00</td>
-      <td class="lab">Wireless Technologies for IoT (Lab)</td>
-      <td>AT83.02</td>
-      <td>3 (2-3)</td>
-    </tr>
-    <tr>
-      <td>17:30 - 20:00</td>
-      <td class="lab">Data Modeling and Management (Lab)</td>
-      <td>AT82.02</td>
-      <td>3 (3-0)</td>
-    </tr>
-    <tr>
-      <td rowspan="2">Friday</td>
-      <td>09:00 - 12:00</td>
-      <td>Selected Topic: Industrial IoT</td>
-      <td>AT83.9002</td>
-      <td>3 (1-6)</td>
-    </tr>
-    <tr>
-      <td>13:00 - 16:00</td>
-      <td class="lab">Selected Topic: Industrial IoT (Lab)</td>
-      <td>AT83.9002</td>
-      <td>3 (1-6)</td>
-    </tr>
+<body class="bg-gradient-to-b from-pink-100 to-purple-100 min-h-screen">
+<div id="app"></div>
 
-    <!-- Saturday -->
-    <tr>
-      <td>Saturday</td>
-      <td colspan="4">
-        <div class="plan-card">
-        
-          <input id="satInput" placeholder="Add a Saturday plan" />
-          <button class="btn" id="satAddBtn">Add</button>
-          <ul id="satList"></ul>
+<script>
+/* ========= CONFIG ========= */
+const USERS = ["You 💕", "Partner 💙"];
+const ALLOWED = {
+  you: "subumaya",
+  partner: "subumaya"
+};
+
+/* ========= STATE ========= */
+const todayKey = () => new Date().toISOString().slice(0, 10);
+
+let state = {
+  loggedIn: localStorage.getItem("love-logged") === "yes",
+  tasks: [],
+  note: ""
+};
+
+/* ========= STORAGE ========= */
+function loadToday() {
+  if (localStorage.getItem("love-date") === todayKey()) {
+    state.tasks = JSON.parse(localStorage.getItem("love-tasks") || "[]");
+    state.note = localStorage.getItem("love-note") || "";
+  } else {
+    localStorage.setItem("love-date", todayKey());
+    state.tasks = [];
+    state.note = "";
+    save();
+  }
+}
+
+function save() {
+  localStorage.setItem("love-tasks", JSON.stringify(state.tasks));
+  localStorage.setItem("love-note", state.note);
+}
+
+/* ========= LOGIN ========= */
+function renderLogin() {
+  app.innerHTML = `
+    <div class="flex items-center justify-center min-h-screen">
+      <div class="bg-white p-6 rounded-xl shadow w-72">
+        <h1 class="text-lg font-bold text-center mb-4">💖 Love Login</h1>
+
+        <select id="user" class="w-full p-2 border rounded mb-2">
+          <option value="you">You 💕</option>
+          <option value="partner">Partner 💙</option>
+        </select>
+
+        <input id="pass" type="password"
+          class="w-full p-2 border rounded mb-2"
+          placeholder="Password" />
+
+        <p id="error" class="text-xs text-red-400 mb-2"></p>
+
+        <button class="w-full bg-pink-400 text-white py-2 rounded"
+          onclick="login()">Login 💕</button>
+      </div>
+    </div>
+  `;
+}
+
+function login() {
+  const u = document.getElementById("user").value;
+  const p = document.getElementById("pass").value;
+
+  if (ALLOWED[u] === p) {
+    localStorage.setItem("love-logged", "yes");
+    state.loggedIn = true;
+    loadToday();
+    render();
+  } else {
+    document.getElementById("error").innerText = "Wrong password 💔";
+  }
+}
+
+function logout() {
+  localStorage.removeItem("love-logged");
+  state.loggedIn = false;
+  renderLogin();
+}
+
+/* ========= CALENDAR ========= */
+function renderCalendar() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const today = now.getDate();
+
+  const monthName = now.toLocaleString("default", { month: "long" });
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  let days = "";
+  for (let i = 0; i < firstDay; i++) days += `<div></div>`;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = d === today;
+    days += `
+      <div class="h-8 w-8 flex items-center justify-center rounded-full text-sm
+        ${isToday ? "bg-pink-400 text-white font-bold" : "text-gray-600"}">
+        ${d}
+      </div>`;
+  }
+
+  return `
+    <div class="mb-4">
+      <h2 class="text-sm font-semibold mb-2">${monthName} ${year}</h2>
+      <div class="grid grid-cols-7 text-xs text-gray-400 text-center mb-1">
+        <div>S</div><div>M</div><div>T</div><div>W</div>
+        <div>T</div><div>F</div><div>S</div>
+      </div>
+      <div class="grid grid-cols-7 gap-1">${days}</div>
+    </div>
+  `;
+}
+
+/* ========= TASKS ========= */
+function addTask() {
+  const text = document.getElementById("task").value.trim();
+  const by = document.getElementById("who").value;
+  if (!text) return;
+
+  state.tasks.push({ text, by, done: false });
+  document.getElementById("task").value = "";
+  save();
+  render();
+}
+
+function toggleTask(i) {
+  state.tasks[i].done = !state.tasks[i].done;
+  save();
+  render();
+}
+
+function clearToday() {
+  state.tasks = [];
+  state.note = "";
+  save();
+  render();
+}
+
+/* ========= MAIN UI ========= */
+function render() {
+  if (!state.loggedIn) return renderLogin();
+
+  const completed = state.tasks.filter(t => t.done).length;
+  const progress = state.tasks.length
+    ? Math.round((completed / state.tasks.length) * 100)
+    : 0;
+
+  app.innerHTML = `
+    <div class="p-6">
+      <div class="max-w-md mx-auto bg-white rounded-2xl shadow p-4">
+
+        <div class="flex justify-between items-center mb-2">
+          <h1 class="text-lg font-bold">💖 Love Calendar</h1>
+          <button onclick="logout()"
+            class="text-xs text-gray-400 hover:text-pink-400">
+            Logout
+          </button>
         </div>
-      </td>
-    </tr>
 
-    <!-- Sunday -->
-    <tr>
-      <td>Sunday</td>
-      <td colspan="4">
-        <div class="plan-card">
-         
-          <input id="sunInput" placeholder="Add a Sunday plan" />
-          <button class="btn" id="sunAddBtn">Add</button>
-          <ul id="sunList"></ul>
+        ${renderCalendar()}
+
+        <textarea
+          class="w-full p-2 border rounded text-sm mb-3"
+          placeholder="Today’s love note 💌"
+          oninput="state.note=this.value; save()"
+        >${state.note}</textarea>
+
+        <div class="w-full bg-pink-100 rounded-full h-2 mb-3">
+          <div class="bg-pink-400 h-2 rounded-full"
+            style="width:${progress}%"></div>
         </div>
-      </td>
-    </tr>
 
-    <tr>
-      <td>Monday</td>
-      <td colspan="4">
-        <div class="plan-card">
-          <input id="monInput" placeholder="Add a Monday plan" />
-          <button class="btn" id="monAddBtn">Add</button>
-          <ul id="monList"></ul>
+        <div class="flex gap-2 mb-3">
+          <select id="who" class="p-2 border rounded text-sm">
+            ${USERS.map(u => `<option>${u}</option>`).join("")}
+          </select>
+
+          <input id="task" class="flex-1 p-2 border rounded"
+            placeholder="Add task…" />
+
+          <button class="bg-pink-400 text-white px-3 rounded"
+            onclick="addTask()">Add</button>
         </div>
-      </td>
-  </table>
 
-  <footer>
-    © 2025 Shuvechhya Bajracharya | My Timetable
-  </footer>
+        <button class="text-xs text-red-400 mb-2"
+          onclick="clearToday()">Clear today ❌</button>
 
-<script src="timetable.js"></script>
+        <ul class="space-y-2">
+          ${state.tasks.map((t,i)=>`
+            <li class="flex items-center gap-2 p-2 bg-pink-50 rounded">
+              <button onclick="toggleTask(${i})">
+                ${t.done ? "💖" : "🤍"}
+              </button>
+              <span class="${t.done ? "line-through text-gray-400" : ""}">
+                ${t.text}
+              </span>
+            </li>
+          `).join("")}
+        </ul>
+
+      </div>
+    </div>
+  `;
+}
+
+/* ========= INIT ========= */
+if (state.loggedIn) loadToday();
+render();
+</script>
 </body>
 </html>
